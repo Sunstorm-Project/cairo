@@ -1,0 +1,12 @@
+P SSTlsolc  POSIX compatibility library
+P SSTliconv libiconv (transitive via SSTglib's DT_NEEDED libiconv.so)
+P SSTgtxt   GNU gettext internationalization
+P SSTlibfi libffi (transitive via SSTglib's DT_NEEDED libffi.so via libgobject)
+P SSTexpat  expat XML parser
+P SSTpixm   pixman pixel manipulation
+P SSTglib   GLib core utility library
+P SSTlpng   libpng PNG library
+P SSTft2    freetype2 font engine
+P SSTfcfg   fontconfig font configuration
+P SSTzlib   zlib compression library
+P SSTxrnd   libxrender (X Render extension client library, gates cairo-xlib)
