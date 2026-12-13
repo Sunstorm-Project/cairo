@@ -15,24 +15,6 @@ build_cairo() {
     verify_sha256 "${SOURCES}/cairo-${VERSION}.tar.xz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/cairo-${VERSION}.tar.xz"
 
-    # Patch cairo-compiler-private.h:237 — the
-    #     #elif __GNUC__ >= 8 || (__GNUC__ >= 5 && (INTPTR_MAX == INT64_MAX))
-    # gate fails to parse when INTPTR_MAX isn't visible at preprocess
-    # time (transient header-include-order problem in cairo-trace's
-    # build context). Our gcc is 15, so __GNUC__ >= 8 is always true —
-    # drop the right operand of the || entirely.
-    python3 -c "
-import sys
-path = '${source_directory}/src/cairo-compiler-private.h'
-with open(path) as f: text = f.read()
-old = '#elif __GNUC__ >= 8 || (__GNUC__ >= 5 && (INTPTR_MAX == INT64_MAX))'
-new = '#elif __GNUC__ >= 8'
-if old not in text:
-    sys.exit('cairo INTPTR_MAX patch anchor missing — header changed?')
-with open(path, 'w') as f: f.write(text.replace(old, new, 1))
-print('  Patched cairo-compiler-private.h INTPTR_MAX gate')
-"
-
     # cairo 1.18+ is meson-only. Option translation:
     #   --enable-xlib         → -Dxlib=enabled
     #   --enable-ft           → -Dfreetype=enabled
